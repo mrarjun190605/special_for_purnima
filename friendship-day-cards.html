@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Happy Friendship Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#f6cfe0; --blue:#93a3ea; --yellow:#f0c53e; --red:#ea7f79;
+  --teal:#42c9ba; --cream:#faf3e3; --purple:#c6b2ef; --white:#ffffff;
+  --ink:#1c1a22; --display:'Baloo 2',system-ui,sans-serif; --body:'Work Sans',system-ui,sans-serif;
+  --mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  min-height:100vh; background:#0c0b10; display:flex; align-items:center; justify-content:center;
+  font-family:var(--body); color:var(--ink); padding:24px;
+}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important;}}
+button{font-family:inherit; cursor:pointer; border:none;}
+button:focus-visible{outline:2px solid var(--yellow); outline-offset:2px;}
+
+/* browser chrome hint, purely decorative, matches the recorded screen */
+#stage{width:100%; max-width:360px;}
+.barhint{
+  font-family:var(--mono); font-size:.62rem; color:#8a8590; text-align:center;
+  margin-bottom:10px; letter-spacing:.05em;
+}
+
+#muteBtn{
+  position:fixed; bottom:20px; right:20px; width:44px; height:44px; border-radius:50%;
+  background:#1c1a22; color:#fff; border:2px solid #fff2; font-size:1.1rem; z-index:50;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ---------- the card ---------- */
+.card{
+  position:relative; border-radius:22px; border:2.5px solid var(--ink);
+  background:var(--white); min-height:520px; overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.5);
+  display:flex; flex-direction:column;
+  animation:cardIn .4s ease;
+}
+@keyframes cardIn{from{opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:none;}}
+.tape{
+  height:14px; width:100%;
+  background:repeating-linear-gradient(45deg, var(--ink) 0 10px, var(--yellow) 10px 20px);
+  flex-shrink:0;
+}
+.navrow{position:absolute; top:24px; left:0; right:0; display:flex; justify-content:space-between; padding:0 14px; z-index:5;}
+.navbtn{
+  width:34px; height:34px; border-radius:50%; background:var(--white); border:2px solid var(--ink);
+  display:flex; align-items:center; justify-content:center; font-size:.95rem;
+}
+.card-body{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:52px 24px 26px; text-align:center; gap:14px;}
+
+.eyebrow{font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; opacity:.65;}
+.title{font-family:var(--display); font-weight:700; font-size:1.35rem; line-height:1.25;}
+.subtitle{font-size:.88rem; line-height:1.5; opacity:.8; max-width:260px;}
+.pillbtn{
+  background:var(--yellow); border:2px solid var(--ink); border-radius:999px; padding:12px 24px;
+  font-family:var(--display); font-weight:600; font-size:.85rem;
+}
+.pillbtn.dark{background:var(--ink); color:var(--white);}
+.pillbtn.outline{background:transparent;}
+.pillbtn:active{transform:scale(.97);}
+.smallnote{font-family:var(--mono); font-size:.68rem; opacity:.6; margin-top:4px;}
+
+/* ---------- scene 1: messages ---------- */
+[data-bg="pink"]{background:var(--pink);}
+.msg-list{width:100%; display:flex; flex-direction:column; gap:10px; margin:6px 0;}
+.msg-bubble{
+  background:rgba(255,255,255,.75); border:2px solid var(--ink); border-radius:14px;
+  padding:12px 14px; text-align:left;
+}
+.msg-meta{font-family:var(--mono); font-size:.6rem; opacity:.6; margin-bottom:4px;}
+.msg-text{font-size:.85rem; font-weight:500;}
+
+/* ---------- scene: knock knock ---------- */
+[data-bg="blue"]{background:var(--blue); color:var(--ink);}
+.doorwrap{width:74px; height:96px; margin:0 auto;}
+
+/* ---------- museum ---------- */
+[data-bg="yellow"]{background:var(--yellow);}
+.exhibit-row{display:flex; gap:10px; margin-top:6px;}
+.exhibit-icon{
+  width:52px; height:52px; border-radius:12px; border:2px solid var(--ink); background:var(--white);
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem; position:relative;
+}
+.exhibit-icon .lbl{position:absolute; bottom:-18px; left:0; right:0; font-family:var(--mono); font-size:.5rem;}
+.exhibit-icon.active{background:var(--ink); color:var(--white);}
+
+/* ---------- exhibit detail card ---------- */
+[data-bg="white"]{background:var(--white);}
+.exhibit-tag{
+  align-self:center; background:var(--yellow); border:2px solid var(--ink); border-radius:999px;
+  padding:4px 14px; font-family:var(--mono); font-size:.65rem; font-weight:700; margin-bottom:6px;
+}
+.photo-frame{
+  width:180px; height:150px; border-radius:10px; border:2px solid var(--ink); overflow:hidden;
+  background:linear-gradient(135deg,#dcdcec,#c9c9e2); display:flex; align-items:center; justify-content:center;
+  font-size:2.2rem;
+}
+.photo-frame img{width:100%; height:100%; object-fit:cover;}
+
+/* ---------- do not press ---------- */
+[data-bg="redwarn"]{background:var(--white);}
+.warnlbl{font-family:var(--display); font-weight:800; font-style:italic; font-size:1.6rem;}
+.bigbtn-wrap{display:flex; flex-direction:column; align-items:center; gap:16px;}
+.redbtn{
+  width:76px; height:76px; border-radius:50%; background:var(--red); border:3px solid var(--ink);
+  box-shadow:0 8px 0 #a94a45;
+}
+.redbtn:active{box-shadow:0 3px 0 #a94a45; transform:translateY(5px);}
+
+[data-bg="red"]{background:var(--red); color:var(--white);}
+
+/* ---------- scan result ---------- */
+.scan-row{width:100%; text-align:left; font-family:var(--mono); font-size:.68rem; margin-bottom:6px;}
+.scan-bar{height:6px; border-radius:4px; background:#eee; border:1px solid var(--ink); overflow:hidden; margin-top:3px;}
+.scan-fill{height:100%; background:var(--ink); width:0%; transition:width 1.4s ease;}
+.badge{
+  font-family:var(--mono); font-size:.62rem; background:var(--pink); border:2px solid var(--ink);
+  border-radius:8px; padding:6px 10px; display:inline-block;
+}
+
+/* ---------- friendship history ---------- */
+[data-bg="teal"]{background:var(--teal); color:var(--white);}
+.hist-row{display:flex; gap:10px; margin-top:4px;}
+.hist-btn{
+  border:2px solid var(--ink); border-radius:999px; padding:9px 16px; font-family:var(--display);
+  font-weight:600; font-size:.78rem; background:var(--white); color:var(--ink);
+}
+.counter{
+  position:absolute; top:10px; right:34px; background:var(--yellow); border:2px solid var(--ink);
+  border-radius:999px; padding:2px 8px; font-family:var(--mono); font-size:.6rem;
+}
+
+/* ---------- cream / envelope / letter ---------- */
+[data-bg="cream"]{background:var(--cream);}
+.envelope{width:110px; height:76px; margin:0 auto;}
+[data-bg="lined"]{
+  background:repeating-linear-gradient(var(--cream) 0 27px, #d8cdb0 27px 28px);
+  align-items:flex-start;
+}
+.letter-body{width:100%; text-align:left; font-size:.9rem; line-height:28px; padding-top:6px; min-height:280px;}
+.letter-body mark{background:#ffe98a; padding:0 2px;}
+.letter-sign{margin-top:14px; font-family:var(--display); font-weight:700; text-align:right; width:100%;}
+.caret{display:inline-block; width:2px; background:var(--ink); animation:blink 1s step-start infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* ---------- system popup ---------- */
+.overlay{
+  position:absolute; inset:0; background:rgba(20,18,26,.55); display:flex; align-items:center; justify-content:center;
+  padding:24px; z-index:10;
+}
+.sysbox{
+  background:#e8e8ea; border:2px solid var(--ink); border-radius:14px; padding:20px; width:100%; text-align:center;
+}
+.sysbox .eyebrow{color:#8a8a90;}
+.sysbox .title{font-size:1.05rem;}
+.sysbox .pillbtn{background:var(--red); color:var(--white); margin-top:12px;}
+
+/* ---------- word search ---------- */
+.grid{
+  display:grid; grid-template-columns:repeat(8,1fr); gap:3px; width:100%; max-width:230px; margin:0 auto;
+  font-family:var(--mono); font-weight:700; font-size:.68rem;
+}
+.cell{
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; border-radius:4px;
+  background:#f2f2f2; transition:background .3s ease, color .3s ease;
+}
+.cell.hl-happy{background:#93a3ea; color:#fff;}
+.cell.hl-you{background:#ea7f79; color:#fff;}
+.cell.hl-day{background:#42c9ba; color:#fff;}
+
+/* ---------- renewal agreement ---------- */
+[data-bg="purple"]{background:var(--purple);}
+.checklist{width:100%; text-align:left; display:flex; flex-direction:column; gap:9px; font-size:.78rem;}
+.check-item{display:flex; align-items:flex-start; gap:8px;}
+.check-item input{margin-top:3px;}
+.stamp{
+  position:absolute; top:44%; left:50%; transform:translate(-50%,-50%) rotate(-14deg);
+  border:4px solid #c0433d; color:#c0433d; font-family:var(--display); font-weight:800;
+  font-size:1.3rem; padding:8px 16px; border-radius:10px; opacity:0; transition:opacity .3s ease;
+  background:rgba(255,255,255,.4);
+}
+.stamp.show{opacity:.92;}
+
+/* ---------- finale ---------- */
+[data-bg="yellowfinal"]{background:var(--yellow);}
+.dots{margin-top:8px; font-size:1.2rem;}
+.progress-dots{position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:5px;}
+.progress-dots span{width:5px; height:5px; border-radius:50%; background:#00000030;}
+.progress-dots span.on{background:var(--ink);}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="barhint">friendship.yourdomain.com</div>
+  <div class="card" id="card" data-bg="pink">
+    <div class="tape"></div>
+    <div class="navrow">
+      <button class="navbtn" id="backBtn" aria-label="Back">‹</button>
+      <button class="navbtn" id="menuBtn" aria-label="Menu">☆</button>
+    </div>
+    <div class="card-body" id="cardBody"></div>
+    <div class="progress-dots" id="dots"></div>
+  </div>
+  <button id="muteBtn" aria-label="Toggle music" title="Toggle music">🔊</button>
+</div>
+<audio id="bgAudio" loop preload="auto"></audio>
+
+<script>
+/* ============================================================
+   EDIT ME — personalize the whole experience from right here.
+   ============================================================ */
+const CONFIG = {
+  friendName: "Priyanka",
+  fromName: "Sakshi",
+
+  exhibits: [
+    { tag:"EXHIBIT 001", img:"", emoji:"🎲",
+      text:"The completely random moment two people somehow become best friends.",
+      note:"Nobody remembers the exact moment it started. Nobody's complaining either." },
+    { tag:"EXHIBIT 002", img:"", emoji:"🐶",
+      text:"Proof that friendship is mostly just finding one person whose weird is compatible with yours.",
+      note:"Exhibit acquired somewhere between a bad joke and a 2am call." },
+  ],
+
+  // photos for the "clean up our friendship history" swipe screen
+  photos: [
+    { img:"", emoji:"🎢", caption:"that one bad decision" },
+    { img:"", emoji:"🌧️", caption:"stuck in the rain, 2am" },
+    { img:"", emoji:"🍜", caption:"3rd plate, no regrets" },
+    { img:"", emoji:"📞", caption:"the 2-hour call" },
+  ],
+
+  letter: [
+    { t:"Dear " + "Priyanka" + "," },
+    { t:"" },
+    { t:"Life has a strange way of introducing us to hundreds of people." },
+    { t:"Some stay for a conversation." },
+    { t:"Some stay for a chapter." },
+    { t:"And somehow, a very small number become part of the story itself." },
+    { t:"You're one of those people for me.", hl:true },
+    { t:"" },
+    { t:"Thank you for being exactly the kind of weird that matches mine." },
+    { t:"I don't know what life will look like from now." },
+    { t:"But I'm really glad there was a version of my life where our paths crossed." },
+    { t:"And I hope there are many more versions after this one." },
+    { t:"Happy Friendship Day.", hl:true },
+  ],
+
+  agreement: [
+    "Continue sending unnecessary memes",
+    "Provide emotional support when required",
+    "Pretend to listen to repeated stories",
+    "Participate in questionable plans",
+    "Remain available for random 'has anyone seen this' texts",
+    "Maintain confidentiality regarding embarrassing information",
+  ],
+
+  // Background song. Put the mp3 file in the SAME folder as this HTML
+  // file and just write its filename here, e.g. "song.mp3"
+  musicSrc: "song.mp3",
+};
+
+/* ============================================================
+   Scene engine — you shouldn't need to edit below this line.
+   ============================================================ */
+const cardEl = document.getElementById('card');
+const bodyEl = document.getElementById('cardBody');
+const dotsEl = document.getElementById('dots');
+let idx = 0;
+
+function next(){ idx++; render(); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function photoBox(p, sizeClass){
+  return p.img
+    ? `<div class="${sizeClass}"><img src="${p.img}" alt="${esc(p.caption||'')}"></div>`
+    : `<div class="${sizeClass}"><span>${p.emoji}</span></div>`;
+}
+
+const scenes = [
+  // 0 — messages
+  {
+    bg:'pink',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="msg-list">
+          <div class="msg-bubble"><div class="msg-meta">FOR YOU · NOW</div><div class="msg-text">1 unopened message</div></div>
+          <div class="msg-bubble"><div class="msg-meta">FOR YOU · NOW</div><div class="msg-text">Actually... it's more than a message.</div></div>
+        </div>
+        <button class="pillbtn dark" id="go">open it</button>`;
+      document.getElementById('go').onclick = ()=>{ startMusic(); next(); };
+    }
+  },
+  // 1 — knock knock
+  {
+    bg:'blue',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="eyebrow">knock knock...</div>
+        <svg class="doorwrap" viewBox="0 0 74 96"><rect x="6" y="6" width="62" height="84" rx="28" fill="#ea7f79" stroke="#1c1a22" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="#1c1a22"/></svg>
+        <div class="title">HEY ${esc(CONFIG.friendName)}.</div>
+        <div class="subtitle">I made a tiny place on the internet for you.</div>
+        <button class="pillbtn" id="go">what's the rule?</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 2 — museum welcome
+  {
+    bg:'yellow',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="title">Welcome to the extremely prestigious<br><span style="color:#c0433d">Museum of Us.</span></div>
+        <div class="subtitle">Please don't touch anything. (Okay, touch everything.)</div>
+        <div class="exhibit-row">
+          ${[0,1,2].map(i=>`<div class="exhibit-icon ${i===0?'active':''}">${i===0?'🖼️':i===1?'📼':'🎟️'}</div>`).join('')}
+        </div>
+        <button class="pillbtn dark" id="go" style="margin-top:24px;">step inside</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 3 — exhibit 1
+  {
+    bg:'white',
+    render(){
+      const e = CONFIG.exhibits[0];
+      bodyEl.innerHTML = `
+        <div class="exhibit-tag">${e.tag}</div>
+        ${photoBox(e,'photo-frame')}
+        <div class="title" style="font-size:1.05rem;">${esc(e.text)}</div>
+        <div class="subtitle">${esc(e.note)}</div>
+        <button class="pillbtn dark" id="go">continue to exhibit 002 →</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 4 — exhibit 2
+  {
+    bg:'white',
+    render(){
+      const e = CONFIG.exhibits[1];
+      bodyEl.innerHTML = `
+        <div class="exhibit-tag">${e.tag}</div>
+        ${photoBox(e,'photo-frame')}
+        <div class="title" style="font-size:1.05rem;">${esc(e.text)}</div>
+        <div class="subtitle">${esc(e.note)}</div>
+        <button class="pillbtn dark" id="go">keep walking →</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 5 — do NOT press
+  {
+    bg:'redwarn',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="warnlbl">do NOT.</div>
+        <div class="bigbtn-wrap">
+          <div class="pillbtn" style="background:var(--yellow); pointer-events:none;">I DO NOT PRESS</div>
+          <button class="redbtn" id="go" aria-label="Press the button"></button>
+        </div>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 6 — emergency detected
+  {
+    bg:'red',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="warnlbl">do NOT.</div>
+        <div class="title" style="color:#fff;">FRIENDSHIP EMERGENCY DETECTED</div>
+        <button class="pillbtn dark" id="go">...continue?</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 7 — scanning
+  {
+    bg:'white',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="warnlbl" style="font-size:1.1rem;">do NOT.</div>
+        <div style="width:100%;">
+          <div class="scan-row">Checking loyalty <div class="scan-bar"><div class="scan-fill" id="f1"></div></div></div>
+          <div class="scan-row">Checking emotional damage <div class="scan-bar"><div class="scan-fill" id="f2"></div></div></div>
+          <div class="scan-row">Checking stupid conversations <div class="scan-bar"><div class="scan-fill" id="f3"></div></div></div>
+          <div class="scan-row">Checking embarrassing intel <div class="scan-bar"><div class="scan-fill" id="f4"></div></div></div>
+        </div>
+        <button class="pillbtn dark" id="go" style="opacity:0; pointer-events:none;">see result →</button>`;
+      requestAnimationFrame(()=>{
+        ['f1','f2','f3','f4'].forEach((id,i)=>{
+          setTimeout(()=>{ document.getElementById(id).style.width='100%'; }, i*280);
+        });
+      });
+      setTimeout(()=>{
+        const go = document.getElementById('go');
+        go.style.opacity='1'; go.style.pointerEvents='auto'; go.onclick = next;
+      }, 1500);
+    }
+  },
+  // 8 — result
+  {
+    bg:'white',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="eyebrow">result</div>
+        <div class="title">YOU KNOW WAY TOO MUCH.</div>
+        <div class="subtitle">Unfortunately, we are now friends for life.</div>
+        <div class="badge">NO CANCELLATIONS · NO REFUNDS</div>
+        <button class="pillbtn" id="go">accept my fate</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // 9..12 — clean up friendship history (photo swipe)
+  ...CONFIG.photos.map((p, i) => ({
+    bg:'teal',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="counter">${i+1} / ${CONFIG.photos.length}</div>
+        <div class="title" style="color:#fff;">Let's clean up our friendship history.</div>
+        ${photoBox(p,'photo-frame')}
+        <div class="hist-row">
+          <button class="hist-btn" id="del">← delete</button>
+          <button class="hist-btn" id="keep">keep →</button>
+        </div>
+        <div class="smallnote" style="color:#eafffb;">${i===CONFIG.photos.length-1 ? 'no takebacks!' : esc(p.caption||'')}</div>`;
+      document.getElementById('del').onclick = next;
+      document.getElementById('keep').onclick = next;
+    }
+  })),
+  // being there
+  {
+    bg:'teal',
+    render(){
+      bodyEl.innerHTML = `
+        <div style="font-size:2.4rem;">🫂</div>
+        <div class="title" style="color:#fff;">Being there when life gets a little too real.</div>
+        <button class="pillbtn dark" id="go">keep going</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // okay
+  {
+    bg:'white',
+    render(){
+      bodyEl.innerHTML = `<div class="title" style="font-size:1.8rem;">OKAY.</div><button class="pillbtn dark" id="go">→</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // okay jokes apart
+  {
+    bg:'white',
+    render(){
+      bodyEl.innerHTML = `<div class="title" style="font-size:1.6rem;">OKAY.<br>JOKES APART.</div><button class="pillbtn dark" id="go">→</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // envelope
+  {
+    bg:'cream',
+    render(){
+      bodyEl.innerHTML = `
+        <svg class="envelope" viewBox="0 0 110 76"><rect x="3" y="3" width="104" height="70" rx="6" fill="#fbe9c6" stroke="#1c1a22" stroke-width="3"/><path d="M6,6 L55,45 L104,6" fill="none" stroke="#1c1a22" stroke-width="3"/><circle cx="55" cy="38" r="9" fill="#ea7f79" stroke="#1c1a22" stroke-width="2"/></svg>
+        <div class="smallnote">tap to open the letter</div>
+        <button class="pillbtn" id="go">open envelope</button>`;
+      document.getElementById('go').onclick = next;
+    }
+  },
+  // letter
+  {
+    bg:'lined',
+    render(){
+      bodyEl.style.alignItems='flex-start';
+      bodyEl.innerHTML = `<div class="letter-body" id="letterBody"></div>`;
+      const target = document.getElementById('letterBody');
+      let li = 0;
+      function typeLine(){
+        if (li >= CONFIG.letter.length){
+          target.innerHTML += `<div class="letter-sign">— ${esc(CONFIG.fromName)}</div>
+            <div style="text-align:right; width:100%;"><button class="pillbtn" id="go" style="margin-top:8px;">i'm not crying →</button></div>`;
+          document.getElementById('go').onclick = ()=>{ bodyEl.style.alignItems='center'; next(); };
+          return;
+        }
+        const line = CONFIG.letter[li];
+        const div = document.createElement('div');
+        target.appendChild(div);
+        let ci = 0; const text = line.t;
+        const iv = setInterval(()=>{
+          div.innerHTML = (line.hl ? '<mark>' : '') + esc(text.slice(0,ci)) + (line.hl ? '</mark>' : '');
+          ci++;
+          if (ci > text.length){ clearInterval(iv); li++; setTimeout(typeLine, 120); }
+        }, 16);
+      }
+      typeLine();
+    }
+  },
+  // system popup + word search
+  {
+    bg:'white',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="grid" id="grid"></div>
+        <div class="smallnote">spot the hidden words? ··</div>
+        <button class="pillbtn" id="reveal">reveal it, genius</button>
+        <div class="overlay" id="overlay">
+          <div class="sysbox">
+            <div class="eyebrow">system message</div>
+            <div class="title">Emotional moment detected.</div>
+            <div class="subtitle">This is getting uncomfortable.</div>
+            <button class="pillbtn" id="fix">fix it immediately</button>
+          </div>
+        </div>`;
+      const letters = "FTDHGNWUVXWRNHAPPYXXCCICGHWSCRAJLETUTXQUANZQXOQOBOCHCLXDIBOOOYRUCPBJYFCNZXHWTHOFOOLICITQKHWFLANW".split('');
+      const grid = document.getElementById('grid');
+      grid.innerHTML = letters.map((c,i)=>`<div class="cell" data-i="${i}">${c}</div>`).join('');
+      document.getElementById('fix').onclick = ()=> document.getElementById('overlay').remove();
+      document.getElementById('reveal').onclick = ()=>{
+        [23,24,25,26].forEach(i=>grid.children[i]?.classList.add('hl-happy'));
+        [67,68,69].forEach(i=>grid.children[i]?.classList.add('hl-you'));
+        [46,54,62,70].forEach(i=>grid.children[i]?.classList.add('hl-day'));
+        const note = document.createElement('div');
+        note.className='title';
+        note.style.fontSize='1rem'; note.style.marginTop='10px';
+        note.textContent = 'HAPPY FRIENDSHIP DAY, YOU FOOL 💛';
+        bodyEl.appendChild(note);
+        const btn = document.createElement('button');
+        btn.className='pillbtn dark'; btn.textContent='continue →'; btn.style.marginTop='8px';
+        btn.onclick = next;
+        bodyEl.appendChild(btn);
+      };
+    }
+  },
+  // renewal agreement
+  {
+    bg:'purple',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="eyebrow">friendship renewal agreement</div>
+        <div class="checklist">
+          ${CONFIG.agreement.map(item=>`<label class="check-item"><input type="checkbox" checked disabled>${esc(item)}</label>`).join('')}
+        </div>
+        <div style="font-family:var(--mono); font-size:.6rem; opacity:.7; width:100%; text-align:left; margin-top:6px;">Term: Lifetime · Cancellation policy: None</div>
+        <button class="pillbtn dark" id="go">i accept</button>
+        <div class="stamp" id="stamp">FRIENDSHIP<br>RENEWED</div>`;
+      document.getElementById('go').onclick = ()=>{
+        document.getElementById('stamp').classList.add('show');
+        const go = document.getElementById('go');
+        go.textContent = 'continue →';
+        go.onclick = next;
+      };
+    }
+  },
+  // that's it
+  {
+    bg:'yellowfinal',
+    render(){
+      bodyEl.innerHTML = `
+        <div class="title" style="font-size:1.7rem;">THAT'S IT.</div>
+        <div class="subtitle">You can leave now. Happy Friendship Day, ${esc(CONFIG.friendName)}. 🤍</div>
+        <div class="dots">🎉</div>`;
+    }
+  },
+];
+
+function render(){
+  if (idx >= scenes.length) idx = scenes.length - 1;
+  const s = scenes[idx];
+  cardEl.setAttribute('data-bg', s.bg);
+  bodyEl.style.alignItems='center';
+  s.render();
+  dotsEl.innerHTML = scenes.map((_,i)=>`<span class="${i===idx?'on':''}"></span>`).join('');
+}
+document.getElementById('backBtn').onclick = ()=>{ if (idx>0){ idx--; render(); } };
+document.getElementById('menuBtn').onclick = ()=>{ idx=0; render(); };
+
+// ---------- background music ----------
+const bgAudio = document.getElementById('bgAudio');
+const muteBtn = document.getElementById('muteBtn');
+let musicStarted = false;
+let muted = false;
+
+if (CONFIG.musicSrc) {
+  bgAudio.src = CONFIG.musicSrc;
+} else {
+  muteBtn.style.display = 'none'; // no song configured, hide the button
+}
+
+function startMusic(){
+  if (!CONFIG.musicSrc || musicStarted) return;
+  musicStarted = true;
+  bgAudio.volume = 0.6;
+  bgAudio.play().catch(()=>{
+    // Some browsers block autoplay even on click if the file failed to load —
+    // check the filename/path in CONFIG.musicSrc if this happens.
+  });
+}
+
+muteBtn.onclick = ()=>{
+  muted = !muted;
+  bgAudio.muted = muted;
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+};
+
+render();
+</script>
+</body>
+</html>
